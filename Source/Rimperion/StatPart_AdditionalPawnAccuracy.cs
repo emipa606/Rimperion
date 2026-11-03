@@ -50,23 +50,18 @@ public class StatPart_AdditionalPawnAccuracy : StatPart
     {
         try
         {
-            if (req.HasThing)
+            if (req is { HasThing: true, Thing: Pawn pawn } && pawn.equipment.Primary?.def.weaponTags != null &&
+                pawn.equipment.Primary.def.weaponTags.Contains("NegativeRecoil"))
             {
-                if (req.Thing is Pawn pawn && pawn.equipment.Primary?.def.weaponTags != null)
+                var compBuffManager = pawn.equipment.Primary.GetComp<CompBuffManager>();
+                if (compBuffManager?.FindWithTags(["NegativeRecoil", "Pawn"]) is
+                    NegativeRecoilBuff buff)
                 {
-                    if (pawn.equipment.Primary.def.weaponTags.Contains("NegativeRecoil"))
-                    {
-                        var compBuffManager = pawn.equipment.Primary.GetComp<CompBuffManager>();
-                        if (compBuffManager?.FindWithTags(["NegativeRecoil", "Pawn"]) is
-                            NegativeRecoilBuff buff)
-                        {
-                            string text = "StatReport_AdditionalPawnAccuracy".Translate() + ": +" +
-                                          (Mathf.Pow(buff.AdditionalAccuracy, buff.CurrentOverlapLevel) - 1)
-                                          .ToStringPercent();
+                    string text = "StatReport_AdditionalPawnAccuracy".Translate() + ": +" +
+                                  (Mathf.Pow(buff.AdditionalAccuracy, buff.CurrentOverlapLevel) - 1)
+                                  .ToStringPercent();
 
-                            return text;
-                        }
-                    }
+                    return text;
                 }
             }
         }

@@ -160,10 +160,7 @@ public class CompBuffManager : ThingComp
 
             foreach (var buff in buffList)
             {
-                if (buff != null)
-                {
-                    buff.Owner = this;
-                }
+                buff?.Owner = this;
             }
         }
         catch (Exception ee)

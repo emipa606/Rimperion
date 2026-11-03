@@ -11,4 +11,23 @@
     <Property Name="BuildVersion_UseGlobalSettings" Value="True" />
     <Property Name="BuildVersion_UseUniversalClock" Value="True" />
   </Properties>
+  <Folder Name="/.github/">
+    <File Path="../.github/copilot-instructions.md" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/Dialog_StatsReports.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/">
+    <File Path="../1.7/Defs/Buff.xml" />
+    <File Path="../1.7/Defs/ResearchProjects.xml" />
+    <File Path="../1.7/Defs/SoundDef.xml" />
+    <File Path="../1.7/Defs/ThingCategories.xml" />
+    <File Path="../1.7/Defs/Weapon.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Patches/">
+    <File Path="../1.7/Patches/Patch.xml" />
+  </Folder>
 </Solution>

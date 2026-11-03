@@ -4,9 +4,9 @@ using Verse;
 namespace RimBuff;
 
 [HarmonyPatch(typeof(TickManager), nameof(TickManager.DoSingleTick))]
-internal class BuffControllerPatch
+internal static class BuffControllerPatch
 {
-    private static bool Prefix()
+    public static bool Prefix()
     {
         BuffController.Tick();
         return true;

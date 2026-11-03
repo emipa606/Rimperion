@@ -61,22 +61,17 @@ public class StatPart_AdditionalWeaponAccuracy : StatPart
 
         try
         {
-            if (req.Thing.def.weaponTags != null)
+            if (req.Thing.def.weaponTags != null && req.Thing.def.weaponTags.Contains("NegativeRecoil") &&
+                req.Thing is ThingWithComps weaponThing)
             {
-                if (req.Thing.def.weaponTags.Contains("NegativeRecoil"))
+                var buffComp = weaponThing.GetComp<CompBuffManager>();
+                if (buffComp?.FindWithTags(["NegativeRecoil", "Weapon"]) is
+                    NegativeRecoilBuff buff)
                 {
-                    if (req.Thing is ThingWithComps weaponThing)
-                    {
-                        var buffComp = weaponThing.GetComp<CompBuffManager>();
-                        if (buffComp?.FindWithTags(["NegativeRecoil", "Weapon"]) is
-                            NegativeRecoilBuff buff)
-                        {
-                            string text = "StatReport_AdditionalWeaponAccuracy".Translate() + ": +" +
-                                          (Mathf.Pow(buff.AdditionalAccuracy, buff.CurrentOverlapLevel) - 1)
-                                          .ToStringPercent();
-                            return text;
-                        }
-                    }
+                    string text = "StatReport_AdditionalWeaponAccuracy".Translate() + ": +" +
+                                  (Mathf.Pow(buff.AdditionalAccuracy, buff.CurrentOverlapLevel) - 1)
+                                  .ToStringPercent();
+                    return text;
                 }
             }
         }
